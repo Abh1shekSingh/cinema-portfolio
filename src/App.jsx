@@ -427,7 +427,7 @@ export default function App() {
             </div>
 
             {/* Mood Filter Pills */}
-            <div className="flex flex-wrap gap-2">
+            {/* <div className="flex flex-wrap gap-2">
               {MOODS.map((mood) => (
                 <button
                   key={mood}
@@ -442,7 +442,7 @@ export default function App() {
                   {mood}
                 </button>
               ))}
-            </div>
+            </div> */}
           </div>
 
           {/* Curated Top 4 Grid (Hover to Play 4s Loop) */}
