@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
+
+
 @layer base {
   :root {
-    --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-serif: 'Newsreader', Georgia, serif;
-    --font-mono: 'IBM Plex Mono', monospace;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-mono: 'Courier Prime', monospace;
 
     /* Dark Screening-Room Surfaces */
     --bg-dark: #0B0B0C;
@@ -24,9 +27,15 @@
   body {
     background-color: var(--bg-dark);
     color: var(--text-dark-primary);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
   }
 }
 
@@ -42,10 +51,12 @@
 
 .font-display {
   font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 1;
 }
 
 .font-editorial {
   font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 100, "WONK" 1;
 }
 
 .font-tech {

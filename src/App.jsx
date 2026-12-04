@@ -228,6 +228,7 @@ export default function App() {
       ref={containerRef}
       className="relative min-h-screen bg-[#0B0B0C] text-[#EAE6DF] selection:bg-[#C89D66] selection:text-[#0B0B0C]"
     >
+
       <audio ref={audioRef} loop />
       <div className="film-grain" />
 
@@ -335,13 +336,13 @@ export default function App() {
             </p>
           </div>
 
-          <div className="overflow-hidden">
-            <h1 className="hero-stagger text-5xl sm:text-7xl md:text-[6.5rem] font-medium tracking-[-0.04em] leading-[0.94] text-[#EAE6DF]">
+          <div className="overflow-hidden pb-4">
+            <h1 className="hero-stagger text-5xl sm:text-7xl md:text-[6.5rem] font-normal tracking-[-0.02em] leading-[0.94] text-[#EAE6DF] ">
               {PROFILE.heroHeadlineTop}
             </h1>
           </div>
-          <div className="overflow-hidden">
-            <h1 className="hero-stagger font-editorial italic text-6xl sm:text-8xl md:text-[7.5rem] font-normal tracking-[-0.015em] leading-[0.96] text-[#D8D1C5]">
+          <div className="overflow-hidden pb-4 -mt-2 sm:-mt-4">
+            <h1 className="hero-stagger font-editorial italic text-6xl sm:text-8xl md:text-[7.5rem] font-normal tracking-[-0.015em] leading-[0.96] text-[#C89D66]">
               {PROFILE.heroHeadlineBottom}
             </h1>
           </div>
@@ -410,16 +411,16 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          PAGE 02 [DARK]: CURATED 4 REELS + FULL ARCHIVE TRIGGER
+          PAGE 02 [DARK]: CURATED 4 REELS (HOVER-TO-PLAY SHORT LOOPS)
          ===================================================================== */}
       <section id="reels" className="py-28 px-6 sm:px-14 bg-[#0B0B0C] text-[#EAE6DF]">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
-              <span className="font-tech text-[11px] tracking-[0.3em] text-[#C89D66] block mb-2">
+              <span className="font-tech text-[11px] tracking-[0.22em] text-[#C89D66] block mb-2">
                 01 // MOTION ARCHIVE
               </span>
-              <h2 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em]">
+              <h2 className="text-4xl sm:text-6xl font-normal tracking-[-0.02em]">
                 Selected{' '}
                 <span className="font-editorial italic font-normal text-neutral-300">Frames</span>
               </h2>
@@ -444,15 +445,14 @@ export default function App() {
             </div>
           </div>
 
-          {/* Curated Top 4 Grid (Keeps Main Scroll Tight) */}
+          {/* Curated Top 4 Grid (Hover to Play 4s Loop) */}
           <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {filteredReels.slice(0, 4).map((reel) => (
               <article
                 key={reel.id}
-                onClick={() => setActiveModal(reel)}
-                onMouseEnter={() => setCursorText('WATCH')}
+                onMouseEnter={() => setCursorText('PREVIEW')}
                 onMouseLeave={() => setCursorText('SCROLL')}
-                className="reel-card group cursor-pointer"
+                className="reel-card group"
               >
                 <div className="relative aspect-[16/9] overflow-hidden bg-[#121214] border border-white/10">
                   {reel.video ? (
@@ -462,10 +462,11 @@ export default function App() {
                       muted
                       loop
                       playsInline
-                      onMouseEnter={(e) => e.target.play()}
+                      preload="metadata"
+                      onMouseEnter={(e) => e.currentTarget.play().catch(() => { })}
                       onMouseLeave={(e) => {
-                        e.target.pause();
-                        e.target.currentTime = 0;
+                        e.currentTarget.pause();
+                        e.currentTarget.currentTime = 0;
                       }}
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
@@ -476,14 +477,10 @@ export default function App() {
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   )}
-
-                  <div className="absolute bottom-4 right-4 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:bg-[#C89D66] group-hover:border-[#C89D66] transition-colors">
-                    <Play className="w-3.5 h-3.5 fill-white text-white ml-0.5" />
-                  </div>
                 </div>
 
                 <div className="pt-4 space-y-1.5">
-                  <h3 className="text-2xl font-medium tracking-tight text-[#EAE6DF] group-hover:text-[#C89D66] transition-colors">
+                  <h3 className="text-2xl font-normal tracking-tight text-[#EAE6DF] group-hover:text-[#C89D66] transition-colors">
                     {reel.title}
                   </h3>
                   <p className="text-sm text-neutral-400 font-light leading-relaxed">
@@ -511,8 +508,6 @@ export default function App() {
             </div>
           )}
         </div>
-
-
       </section>
 
       {/* =====================================================================
@@ -710,7 +705,7 @@ export default function App() {
               <span className="font-tech text-[10px] tracking-[0.28em] text-[#9A6B32] block mb-2">
                 04 // VISUAL DNA
               </span>
-              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em]">
+              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] ">
                 What Shapes{' '}
                 <span className="font-editorial italic font-normal text-[#4A4742]">My Eye</span>
               </h2>
@@ -991,23 +986,33 @@ export default function App() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredReels.map((reel) => (
-                <article
-                  key={reel.id}
-                  onClick={() => {
-                    setShowAllArchive(false);
-                    setActiveModal(reel);
-                  }}
-                  className="group cursor-pointer space-y-3"
-                >
+                <article key={reel.id} className="group space-y-3">
                   <div className="relative aspect-[16/9] overflow-hidden bg-[#121214] border border-white/10">
-                    <img
-                      src={reel.favoriteFrame}
-                      alt={reel.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+                    {reel.video ? (
+                      <video
+                        src={reel.video}
+                        poster={reel.favoriteFrame}
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        onMouseEnter={(e) => e.currentTarget.play().catch(() => { })}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.pause();
+                          e.currentTarget.currentTime = 0;
+                        }}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <img
+                        src={reel.favoriteFrame}
+                        alt={reel.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    )}
                   </div>
                   <div>
-                    <h4 className="text-lg font-medium text-[#EAE6DF] group-hover:text-[#C89D66] transition-colors">
+                    <h4 className="text-lg font-normal text-[#EAE6DF] group-hover:text-[#C89D66] transition-colors">
                       {reel.title}
                     </h4>
                     <p className="text-xs text-neutral-400 line-clamp-2 mt-1">{reel.description}</p>

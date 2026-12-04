@@ -7,15 +7,15 @@
 export const PROFILE = {
     moniker: 'PAJI.SHOTS // ARCHIVE',
     role: 'CINEMATOGRAPHER & VISUAL STORYTELLER',
-    location: 'PUNJAB, INDIA · 31.63° N',
-    heroHeadlineTop: 'CINEMA IS AN EYE,',
-    heroHeadlineBottom: 'not a price tag.',
+    location: 'PUNJAB, INDIA · 32.04° N 75.41° E',
+    heroHeadlineTop: 'Making the',
+    heroHeadlineBottom: 'ordinary feel like film.',
     heroSubtext:
         'No cinema rig. Just an iPhone 17 Pro, a 24fps shutter, natural shadows, and hours of obsession in the edit.',
     // Optional: Add a short compressed .mp4 loop for the full-screen Hero background
-    heroVideo: '/media/hero.mp4',
+    heroVideo: 'https://res.cloudinary.com/craftingbugs/video/upload/v1796373011/Reverie_1_l7eodw.mp4',
     heroFallbackImage:
-        '/media/herofallback.png',
+        '/media/fallback.png',
     manifesto:
         'I don’t charge corporate rates—I’m building my visual voice. If you’re a musician, writer, dancer, or creator with an honest story to tell, let’s shoot something together.',
     email: 'abhinav210702@gmail.com',
@@ -57,7 +57,7 @@ export const REELS = [
         mood: 'STORYTELLING',
         favoriteFrame:
             '/media/stills/clockshot.jpg', // Replace with '/media/frame-01.jpg'
-        video: '', // Optional: '/media/reel-01.mp4'
+        video: 'media/Clock Shot.mp4', // Optional: '/media/reel-01.mp4'
         description:
             'Clock reflection shot is my favorite shot of this video. It was inspired from a punjabi music video "Kavita" by Arjan Dhillon. It was hardly a 1 second shot in that music video, but gave me an idea on how I can use it in my own video.',
     },
@@ -90,6 +90,26 @@ export const REELS = [
         video: '',
         description:
             'It is a video of me drawing a eye sketch cinematically. There are plenty of shots and new things I tried to add. Such as cutout transitions, flash transitions. I worked mainly on the sound design of this video.',
+    },
+    {
+        id: '04',
+        title: 'EYE WITHOUT A FACE',
+        mood: 'CINEMATOGRAPHY',
+        favoriteFrame:
+            '/media/stills/eyes.png', // Replace with '/media/frame-04.jpg'
+        video: '',
+        description:
+            'I shot & edited this because on that day the song "EYES WITHOUT A FACE" was trendy and viral, Also had to practice some new creative angles and lamps that I purchased.',
+    },
+    {
+        id: '04',
+        title: 'TALENT IS PERSUADE INTEREST',
+        mood: 'CINEMATOGRAPHY',
+        favoriteFrame:
+            '/media/stills/talent.png', // Replace with '/media/frame-04.jpg'
+        video: '',
+        description:
+            'Recently, watched a video of Bob Ross in which he was talking about the talent and how can one have it if he is willing enough to practice with discipline.',
     },
 
 ];
