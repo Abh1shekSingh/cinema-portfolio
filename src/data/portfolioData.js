@@ -35,15 +35,15 @@ export const SOUNDSCAPES = [
     },
     {
         id: 'room',
-        label: '02 // 2 AM ROOM TONE',
-        description: 'Ceiling fan, analog clock tick, quietness',
-        audioSrc: '', // e.g., '/media/audio/room-tone.mp3'
+        label: '02 // Night Ambience',
+        description: 'Cricket sound in the forest',
+        audioSrc: '/media/night.mp3', // e.g., '/media/audio/room-tone.mp3'
     },
     {
         id: 'tape',
         label: '03 // 35MM PROJECTOR',
         description: 'Mechanical shutter whir + warm vinyl hiss',
-        audioSrc: '', // e.g., '/media/audio/projector.mp3'
+        audioSrc: '/media/35mm.mp3', // e.g., '/media/audio/projector.mp3'
     },
 ];
 
@@ -148,7 +148,7 @@ export const LIGHT_TABLE_PRINTS = [
 // 5. VISUAL DNA & INFLUENCES (4 CORE ARTISTS FOR PINNED SCROLL)
 export const VISUAL_DNA = [
     {
-        category: 'PACING & TACTILE CRAFT',
+        category: 'SOUND DESIGN, COLOR GRADING & LIGHTING',
         title: 'Gawx (@gawx_art)',
         detail:
             'Turning a small room into an entire universe—obsessive match-cuts, playful camera movement, and tactile sound design.',
@@ -164,7 +164,7 @@ export const VISUAL_DNA = [
             '/media/nav.jpg', // Replace with '/media/ref-nav.jpg'
     },
     {
-        category: 'ATMOSPHERE & OBSERVATION',
+        category: 'ATMOSPHERE & COLOR GRADING',
         title: 'Andrew (@andrews_life)',
         detail:
             'Quiet stillness, naturalistic shadow falloff, and capturing everyday solitude with cinema-grade restraint.',
@@ -187,8 +187,12 @@ export const DAILY_INSPIRATIONS = [
     'Roger Deakins',
     'Michael Slovis',
     'Luda',
-    'Indie Foley Artists',
-    'classical, orchestral music',
+    'JL Pictures',
+    'seankitching',
+    'paalxkhattra',
+    'karl_shakur',
+    'charlie.treks',
+    'orland.rocks'
 ];
 // 6. DIRECTOR'S INTRODUCTION & PORTRAIT ("BEHIND THE LENS")
 export const DIRECTOR_BIO = {

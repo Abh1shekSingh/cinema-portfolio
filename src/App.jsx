@@ -774,7 +774,7 @@ export default function App() {
               <div className="flex items-end justify-between">
                 <div>
                   <span className="font-tech text-[11px] tracking-[0.3em] text-[#9A6B32] block mb-2">
-                    04 // VISUAL DNA · SCROLL TO STEP THROUGH
+                    04 // VISUAL DNA
                   </span>
                   <h2 className="text-5xl font-medium tracking-[-0.03em]">
                     What Shapes{' '}
