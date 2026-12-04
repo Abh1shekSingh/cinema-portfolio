@@ -15,7 +15,7 @@ export const PROFILE = {
     // Optional: Add a short compressed .mp4 loop for the full-screen Hero background
     heroVideo: '/media/hero.mp4',
     heroFallbackImage:
-        'https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=2000&auto=format&fit=crop',
+        '/media/herofallback.png',
     manifesto:
         'I don’t charge corporate rates—I’m building my visual voice. If you’re a musician, writer, dancer, or creator with an honest story to tell, let’s shoot something together.',
     email: 'abhinav210702@gmail.com',
@@ -185,8 +185,8 @@ export const VISUAL_DNA = [
 export const DAILY_INSPIRATIONS = [
     'rem.archives',
     'Roger Deakins',
-    'A24 Visual Essays',
-    '35mm Film Scans',
+    'Michael Slovis',
+    'Luda',
     'Indie Foley Artists',
     'classical, orchestral music',
 ];

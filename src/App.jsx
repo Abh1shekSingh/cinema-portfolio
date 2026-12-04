@@ -140,7 +140,12 @@ export default function App() {
       });
 
       // Pinned Stop-Scroll Sequence for "What Shapes My Eye"
-      if (dnaSectionRef.current) {
+      // Desktop-only Pinned Stop-Scroll Sequence for "What Shapes My Eye"
+      const mm = gsap.matchMedia();
+
+      mm.add('(min-width: 1024px)', () => {
+        if (!dnaSectionRef.current) return;
+
         ScrollTrigger.create({
           trigger: dnaSectionRef.current,
           start: 'top top',
@@ -155,7 +160,9 @@ export default function App() {
             setActiveDnaIndex(idx);
           },
         });
-      }
+      });
+
+
 
       // Custom Reticle Cursor + Hero Studio Key Light
       const xTo = gsap.quickTo(cursorRef.current, 'x', { duration: 0.2, ease: 'power3' });
@@ -172,7 +179,7 @@ export default function App() {
       };
 
       window.addEventListener('mousemove', onMouseMove);
-      return () => window.removeEventListener('mousemove', onMouseMove);
+      return () => { window.removeEventListener('mousemove', onMouseMove); mm.revert(); };
     },
     { scope: containerRef }
   );
@@ -264,7 +271,7 @@ export default function App() {
             onMouseLeave={() => setCursorText('SCROLL')}
             className="pointer-events-auto bg-[#0B0B0C] text-[#EAE6DF] border border-white/20 font-tech text-[10px] font-medium tracking-[0.2em] px-4 py-2.5 rounded-xs hover:bg-[#C89D66] hover:text-[#0B0B0C] hover:border-[#C89D66] transition-colors shadow-sm"
           >
-            SHOOT TOGETHER ↗
+            COLLAB <span className="hidden sm:inline">TOGETHER</span>↗
           </a>
         </div>
 
@@ -635,21 +642,21 @@ export default function App() {
       {/* =====================================================================
           PAGE 04 [DARK]: THE LIGHT TABLE (INTERACTIVE VISUAL DIARY)
          ===================================================================== */}
-      <section className="py-28 px-6 sm:px-14 bg-[#0B0B0C] text-[#EAE6DF]">
+      <section className="py-20 sm:py-28 px-5 sm:px-14 bg-[#0B0B0C] text-[#EAE6DF]">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-3">
             <div>
-              <span className="font-tech text-[11px] tracking-[0.3em] text-[#C89D66] block mb-2">
+              <span className="font-tech text-[10px] sm:text-[11px] tracking-[0.3em] text-[#C89D66] block mb-2">
                 03 // VISUAL DIARY & B-SIDES
               </span>
-              <h2 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em]">
+              <h2 className="text-3xl sm:text-6xl font-medium tracking-[-0.03em]">
                 The{' '}
                 <span className="font-editorial italic font-normal text-neutral-300">
                   Light Table
                 </span>
               </h2>
             </div>
-            <span className="inline-flex items-center gap-2 font-tech text-xs text-neutral-400">
+            <span className="inline-flex items-center gap-2 font-tech text-[10px] sm:text-xs text-neutral-400">
               <Move className="w-3.5 h-3.5 text-[#C89D66]" /> GRAB & DRAG PRINTS AROUND
             </span>
           </div>
@@ -658,7 +665,7 @@ export default function App() {
             ref={lightTableRef}
             onMouseEnter={() => setCursorText('DRAG PRINT')}
             onMouseLeave={() => setCursorText('SCROLL')}
-            className="relative min-h-[540px] sm:min-h-[480px] bg-[#121214] border border-white/10 rounded-xs p-6 sm:p-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-center overflow-hidden"
+            className="relative min-h-[380px] sm:min-h-[480px] bg-[#121214] border border-white/10 rounded-xs p-4 sm:p-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 items-center overflow-hidden"
           >
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:36px_36px] pointer-events-none" />
 
@@ -666,19 +673,19 @@ export default function App() {
               <div
                 key={print.id}
                 style={{ transform: `rotate(${print.rotation}deg)` }}
-                className="light-table-item relative bg-[#F2EFE9] text-[#161514] border border-black/15 p-3 pb-5 shadow-2xl cursor-grab active:cursor-grabbing select-none"
+                className="light-table-item relative bg-[#F2EFE9] text-[#161514] border border-black/15 p-2 sm:p-3 pb-3 sm:pb-5 shadow-2xl cursor-grab active:cursor-grabbing select-none"
               >
-                <div className="aspect-[4/5] overflow-hidden bg-black mb-3">
+                <div className="aspect-square sm:aspect-[4/5] overflow-hidden bg-black mb-2 sm:mb-3">
                   <img
                     src={print.image}
                     alt={print.title}
                     className="w-full h-full object-cover pointer-events-none"
                   />
                 </div>
-                <p className="font-tech text-[10px] tracking-widest text-[#9A6B32] font-medium">
+                <p className="font-tech text-[8px] sm:text-[10px] tracking-wider sm:tracking-widest text-[#9A6B32] font-medium truncate">
                   {print.title}
                 </p>
-                <p className="font-editorial italic text-base text-[#2A2826] mt-1 leading-snug">
+                <p className="font-editorial italic text-xs sm:text-base text-[#2A2826] mt-0.5 sm:mt-1 leading-snug line-clamp-2 sm:line-clamp-none">
                   “{print.note}”
                 </p>
               </div>
@@ -688,136 +695,201 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          PAGE 05 [LIGHT - WARM STONE #EAE5DC]: PINNED STOP-SCROLL "WHAT SHAPES MY EYE"
+          PAGE 05 [LIGHT - WARM STONE #EAE5DC]: RESPONSIVE "WHAT SHAPES MY EYE"
          ===================================================================== */}
       <section
         ref={dnaSectionRef}
-        className="min-h-screen flex items-center py-20 px-6 sm:px-14 border-y border-black/10 bg-[#EAE5DC] text-[#161514] overflow-hidden"
+        className="lg:min-h-screen flex items-center py-20 sm:py-24 px-5 sm:px-14 border-y border-black/10 bg-[#EAE5DC] text-[#161514] overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left 6 Columns: Scroll-Stepped Idol List & Progress */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="flex items-end justify-between">
-              <div>
-                <span className="font-tech text-[11px] tracking-[0.3em] text-[#9A6B32] block mb-2">
-                  04 // VISUAL DNA · SCROLL TO STEP THROUGH
-                </span>
-                <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em]">
-                  What Shapes{' '}
-                  <span className="font-editorial italic font-normal text-[#4A4742]">My Eye</span>
-                </h2>
-              </div>
-
-              {/* Live Reel Counter (01 / 04) */}
-              <span className="font-tech text-xs tracking-widest text-[#9A6B32] font-medium">
-                0{activeDnaIndex + 1} / 0{VISUAL_DNA.length}
+        <div className="max-w-6xl mx-auto w-full">
+          {/* ===============================================================
+              MOBILE & TABLET VIEW (< 1024px): Editorial Stacked Cards
+             =============================================================== */}
+          <div className="lg:hidden space-y-10">
+            <div>
+              <span className="font-tech text-[10px] tracking-[0.28em] text-[#9A6B32] block mb-2">
+                04 // VISUAL DNA
               </span>
+              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em]">
+                What Shapes{' '}
+                <span className="font-editorial italic font-normal text-[#4A4742]">My Eye</span>
+              </h2>
             </div>
 
-            {/* 4-Step Progress Indicator Bar */}
-            <div className="grid grid-cols-4 gap-2">
-              {VISUAL_DNA.map((_, idx) => (
-                <div
-                  key={idx}
-                  className={`h-0.5 transition-all duration-500 ${idx <= activeDnaIndex ? 'bg-[#9A6B32]' : 'bg-black/15'
-                    }`}
-                />
-              ))}
-            </div>
-
-            {/* Interactive Idol Cards (Highlights Active Step on Scroll or Click) */}
-            <div className="divide-y divide-black/10 border-y border-black/10">
-              {VISUAL_DNA.map((item, idx) => {
-                const isActive = idx === activeDnaIndex;
-                return (
-                  <div
-                    key={item.title}
-                    onClick={() => setActiveDnaIndex(idx)}
-                    onMouseEnter={() => setCursorText('INSPIRE')}
-                    onMouseLeave={() => setCursorText('SCROLL')}
-                    className={`py-4 transition-all duration-500 cursor-pointer ${isActive ? 'opacity-100 translate-x-2' : 'opacity-35 hover:opacity-70'
-                      }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-tech text-[10px] tracking-[0.25em] text-[#9A6B32]">
-                        {item.category}
-                      </span>
-                      {isActive && (
-                        <span className="font-tech text-[9px] tracking-widest text-[#9A6B32]">
-                          ● STUDYING
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="text-xl sm:text-2xl font-medium mt-0.5">{item.title}</h3>
-
-                    {/* Expandable Description for Active Idol */}
-                    <div
-                      className={`grid transition-all duration-500 ease-out ${isActive ? 'grid-rows-[1fr] opacity-100 mt-2' : 'grid-rows-[0fr] opacity-0'
-                        }`}
-                    >
-                      <p className="overflow-hidden text-xs sm:text-sm text-[#4A4742] leading-relaxed">
-                        {item.detail}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-            {/* Compact "Also In Daily Rotation" Strip (Zero Extra Scroll Height) */}
-            <div className="pt-2">
-              <span className="font-tech text-[9px] tracking-[0.22em] text-[#5C5852] uppercase block mb-2.5">
-                + ALSO IN DAILY ROTATION
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {DAILY_INSPIRATIONS.map((name) => (
-                  <span
-                    key={name}
-                    className="font-tech text-[10px] text-[#4A4742] bg-black/[0.04] border border-black/10 px-2.5 py-1 rounded-xs"
-                  >
-                    {name}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Right 6 Columns: Cross-Dissolving Visual Frame Stack */}
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden border border-black/15 bg-[#161514] shadow-2xl">
-              {VISUAL_DNA.map((item, idx) => {
-                const isActive = idx === activeDnaIndex;
-                return (
-                  <div
-                    key={item.title}
-                    className={`absolute inset-0 transition-all duration-700 ease-out ${isActive
-                      ? 'opacity-100 scale-100 z-10'
-                      : 'opacity-0 scale-105 z-0 pointer-events-none'
-                      }`}
-                  >
+            <div className="space-y-8">
+              {VISUAL_DNA.map((item, idx) => (
+                <article
+                  key={item.title}
+                  className="bg-[#F2EFE9] border border-black/10 overflow-hidden shadow-sm"
+                >
+                  {/* Visible Reference Frame on Mobile */}
+                  <div className="relative aspect-[16/10] bg-[#161514] overflow-hidden">
                     <img
                       src={item.previewImage}
                       alt={item.title}
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                    <span className="absolute top-3 left-3 bg-[#0B0B0C]/80 backdrop-blur-xs border border-white/15 px-2.5 py-1 font-tech text-[9px] tracking-[0.2em] text-[#C89D66]">
+                      0{idx + 1} / 0{VISUAL_DNA.length}
+                    </span>
+                  </div>
 
-                    <div className="absolute bottom-5 left-5 right-5 flex justify-between items-end gap-4">
-                      <div>
-                        <span className="font-tech text-[10px] tracking-[0.22em] text-[#C89D66] block mb-1">
-                          INSPIRATION 0{idx + 1} // {item.category}
+                  {/* Idol Name & Story */}
+                  <div className="p-5 space-y-2">
+                    <span className="font-tech text-[9px] tracking-[0.22em] text-[#9A6B32] block">
+                      {item.category}
+                    </span>
+                    <h3 className="text-xl font-medium text-[#161514]">{item.title}</h3>
+                    <p className="text-sm text-[#4A4742] leading-relaxed">{item.detail}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {/* Daily Rotation Strip on Mobile */}
+            {DAILY_INSPIRATIONS?.length > 0 && (
+              <div className="pt-2">
+                <span className="font-tech text-[9px] tracking-[0.22em] text-[#5C5852] uppercase block mb-2.5">
+                  + ALSO IN DAILY ROTATION
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {DAILY_INSPIRATIONS.map((name) => (
+                    <span
+                      key={name}
+                      className="font-tech text-[10px] text-[#4A4742] bg-black/[0.04] border border-black/10 px-2.5 py-1 rounded-xs"
+                    >
+                      {name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* ===============================================================
+              DESKTOP VIEW (>= 1024px): Pinned Stop-Scroll Showcase
+             =============================================================== */}
+          <div className="hidden lg:grid lg:grid-cols-12 gap-14 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="flex items-end justify-between">
+                <div>
+                  <span className="font-tech text-[11px] tracking-[0.3em] text-[#9A6B32] block mb-2">
+                    04 // VISUAL DNA · SCROLL TO STEP THROUGH
+                  </span>
+                  <h2 className="text-5xl font-medium tracking-[-0.03em]">
+                    What Shapes{' '}
+                    <span className="font-editorial italic font-normal text-[#4A4742]">My Eye</span>
+                  </h2>
+                </div>
+
+                <span className="font-tech text-xs tracking-widest text-[#9A6B32] font-medium">
+                  0{activeDnaIndex + 1} / 0{VISUAL_DNA.length}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-4 gap-2">
+                {VISUAL_DNA.map((_, idx) => (
+                  <div
+                    key={idx}
+                    className={`h-0.5 transition-all duration-500 ${idx <= activeDnaIndex ? 'bg-[#9A6B32]' : 'bg-black/15'
+                      }`}
+                  />
+                ))}
+              </div>
+
+              <div className="divide-y divide-black/10 border-y border-black/10">
+                {VISUAL_DNA.map((item, idx) => {
+                  const isActive = idx === activeDnaIndex;
+                  return (
+                    <div
+                      key={item.title}
+                      onClick={() => setActiveDnaIndex(idx)}
+                      onMouseEnter={() => setCursorText('INSPIRE')}
+                      onMouseLeave={() => setCursorText('SCROLL')}
+                      className={`py-4 transition-all duration-500 cursor-pointer ${isActive ? 'opacity-100 translate-x-2' : 'opacity-35 hover:opacity-70'
+                        }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-tech text-[10px] tracking-[0.25em] text-[#9A6B32]">
+                          {item.category}
                         </span>
-                        <p className="font-editorial italic text-2xl text-[#EAE6DF]">
-                          {item.title}
+                        {isActive && (
+                          <span className="font-tech text-[9px] tracking-widest text-[#9A6B32]">
+                            ● STUDYING
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="text-2xl font-medium mt-0.5">{item.title}</h3>
+
+                      <div
+                        className={`grid transition-all duration-500 ease-out ${isActive ? 'grid-rows-[1fr] opacity-100 mt-2' : 'grid-rows-[0fr] opacity-0'
+                          }`}
+                      >
+                        <p className="overflow-hidden text-sm text-[#4A4742] leading-relaxed">
+                          {item.detail}
                         </p>
                       </div>
-                      <span className="font-tech text-[10px] text-neutral-300 border border-white/20 px-2.5 py-1 backdrop-blur-xs shrink-0">
-                        KEEP SCROLLING ↓
-                      </span>
                     </div>
+                  );
+                })}
+              </div>
+
+              {DAILY_INSPIRATIONS?.length > 0 && (
+                <div className="pt-1">
+                  <span className="font-tech text-[9px] tracking-[0.22em] text-[#5C5852] uppercase block mb-2.5">
+                    + ALSO IN DAILY ROTATION
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {DAILY_INSPIRATIONS.map((name) => (
+                      <span
+                        key={name}
+                        className="font-tech text-[10px] text-[#4A4742] bg-black/[0.04] border border-black/10 px-2.5 py-1 rounded-xs"
+                      >
+                        {name}
+                      </span>
+                    ))}
                   </div>
-                );
-              })}
+                </div>
+              )}
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-black/15 bg-[#161514] shadow-2xl">
+                {VISUAL_DNA.map((item, idx) => {
+                  const isActive = idx === activeDnaIndex;
+                  return (
+                    <div
+                      key={item.title}
+                      className={`absolute inset-0 transition-all duration-700 ease-out ${isActive
+                        ? 'opacity-100 scale-100 z-10'
+                        : 'opacity-0 scale-105 z-0 pointer-events-none'
+                        }`}
+                    >
+                      <img
+                        src={item.previewImage}
+                        alt={item.title}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+
+                      <div className="absolute bottom-5 left-5 right-5 flex justify-between items-end gap-4">
+                        <div>
+                          <span className="font-tech text-[10px] tracking-[0.22em] text-[#C89D66] block mb-1">
+                            INSPIRATION 0{idx + 1} // {item.category}
+                          </span>
+                          <p className="font-editorial italic text-2xl text-[#EAE6DF]">
+                            {item.title}
+                          </p>
+                        </div>
+                        <span className="font-tech text-[10px] text-neutral-300 border border-white/20 px-2.5 py-1 backdrop-blur-xs shrink-0">
+                          KEEP SCROLLING ↓
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
